@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
+  "name": "zen-glass-transparent",
+  "common_name": "Zen Glass: transparent main window",
+  "description": "Creates the main Steam window with Composited | TransparentParentWindow so translucent themes show the desktop behind it.",
+  "version": "0.1.0",
+  "useBackend": false
+}
