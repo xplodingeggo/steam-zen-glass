@@ -1,6 +1,6 @@
 {
     "name": "Zen Glass",
-    "description": "Zen-browser-style frosted glass. Needs the Window Styler (DWMX) plugin for real Acrylic blur. Tweak colors in css/glass.css :root.",
+    "description": "Zen-browser-style frosted glass. Real blur needs the Window Styler (DWMX) plugin on Windows; on Linux see the README. Tweak colors in css/glass.css :root.",
     "author": "xplodingeggo",
     "version": "1.1.0",
     "github": {
