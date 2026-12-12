@@ -12,7 +12,7 @@
 }
 
 /* Window root: clear so acrylic shows, then one tint layer */
-html, body { background: transparent !important; }
+html.SteamUIPopupHTML, html.SteamUIPopupHTML body { background: transparent !important; }
 .ForceOpaqueBackground,
 .ForceOpaqueBackground.Wrapper { background: var(--zg-tint) !important; }
 

@@ -20,26 +20,23 @@ If DWMX doesn't blur anything on your setup (common on 64-bit Millennium), see [
 
 ## Linux
 
-DWMX is Windows only. On Linux the blur comes from your compositor, and Steam needs three changes before its window can be transparent at all. Tested on Arch with niri, xwayland-satellite and an NVIDIA RTX 2080 Ti (driver 620), Millennium 3.7.0.
+DWMX is Windows only. On Linux the blur comes from your compositor, and the Steam window needs some help before it can be transparent. Tested on Arch with niri, xwayland-satellite, an NVIDIA RTX 2080 Ti (driver 620) and Millennium 3.7.0. Other GPUs and compositors are untested.
 
-1. **Install the theme where Millennium looks for it.** Clone this repo into `~/.local/share/Steam/steamui/skins/zen-glass` and pick it in Millennium → Themes.
+The Library and the window frame turn to glass. Store and Community pages keep Steam's normal look, because Steam can't draw those web views transparently here.
 
-2. **Use the OpenGL browser composer and allow GPU compositing.** Steam's default "system" composer refuses transparent windows, and Steam also turns transparency off whenever Chromium's GPU blocklist disables hardware acceleration. Edit the last line of `~/.local/share/Steam/ubuntu12_64/steamwebhelper_sniper_wrap.sh`:
+1. **Install the theme.** Clone this repo into `~/.local/share/Steam/millennium/themes/zen-glass` and pick it in Millennium → Themes.
 
-   ```bash
-   exec ./steamwebhelper -composer-mode=2 --ignore-gpu-blocklist "$@"
-   ```
+2. **Turn off the web page styling.** Rename `css/webkit.css` to `css/webkit.css.off`. Millennium loads that file by name, and on Linux it makes Store and Community pages black.
 
-   The OpenGL composer needs `GLX_EXT_texture_from_pixmap`. NVIDIA's driver doesn't provide it under XWayland, so on NVIDIA also add these two lines above the `exec` to run the composer on Mesa (llvmpipe, software rendering):
+3. **Allow GPU compositing.** Steam turns transparency off when Chromium's GPU blocklist disables hardware acceleration. In `~/.local/share/Steam/ubuntu12_64/steamwebhelper_sniper_wrap.sh`, change the last line to:
 
    ```bash
-   export __GLX_VENDOR_LIBRARY_NAME=mesa
-   export LIBGL_ALWAYS_SOFTWARE=1
+   exec ./steamwebhelper --ignore-gpu-blocklist "$@"
    ```
 
    Steam client updates can overwrite this file. If the window goes solid again, check it first.
 
-3. **Install the `zen-glass-transparent` plugin.** Steam creates its main window without the `TransparentParentWindow` flag, so it stays opaque even when everything else allows alpha. The plugin in [`plugins/zen-glass-transparent`](plugins/zen-glass-transparent) adds that flag (and `Composited`) when Steam opens the main window. Copy the folder to `~/.local/share/millennium/plugins/`, enable it in Millennium → Plugins, and restart Steam.
+4. **Install the `zen-glass-transparent` plugin.** Steam creates its main window without the `TransparentParentWindow` flag, so it stays opaque even when everything else allows alpha. The plugin in [`plugins/zen-glass-transparent`](plugins/zen-glass-transparent) adds that flag (and `Composited`) when Steam opens the main window. Copy the folder to `~/.local/share/millennium/plugins/`, enable it in Millennium → Plugins, and restart Steam.
 
 Then add a blur rule for Steam in your compositor. For niri:
 
@@ -52,7 +49,7 @@ window-rule {
 }
 ```
 
-To check it worked, look in `~/.local/share/Steam/logs/webhelper.txt` after a restart. There should be no `Browser requested transparent background, but it is not supported` lines, and the `SP Desktop_uid0` popup should be created with `createflags=4194578`.
+To check that the plugin ran, look in `~/.local/share/Steam/logs/webhelper.txt` after a restart. The `SP Desktop_uid0` popup should be created with `createflags=4194578`.
 
 ## Tweaking
 
